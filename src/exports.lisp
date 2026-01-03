@@ -185,6 +185,10 @@
 (cl:export 'ev-cleanup-init)
 (cl:export 'ev-async-init)
 
+;; Watcher allocation helpers
+(cl:export 'make-ev-timer)
+(cl:export 'free-ev-timer)
+
 (cl:export 'ev-is-pending)
 (cl:export 'ev-is-active)
 

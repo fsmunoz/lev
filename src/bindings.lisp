@@ -490,6 +490,16 @@
   (ev-init ev cb)
   (ev-async-set ev))
 
+;;; Watcher allocation helpers
+
+(defun make-ev-timer ()
+  "Allocate a new ev-timer watcher. Must be freed with free-ev-timer."
+  (cffi:foreign-alloc '(:struct ev-timer)))
+
+(defun free-ev-timer (timer)
+  "Free an ev-timer allocated with make-ev-timer."
+  (cffi:foreign-free timer))
+
 (defun ev-is-pending (ev)
   (cffi:foreign-slot-value ev '(:struct ev-watcher) 'pending))
 
